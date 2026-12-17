@@ -1,27 +1,26 @@
 plugins {
     id("java-library")
     alias(libs.plugins.jetbrains.kotlin.jvm)
-    id("kotlin-kapt")
-    id("com.vanniktech.maven.publish") version "0.34.0"
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 val artifactId = "trouter-compiler"
 val version = "1.0.0"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 kotlin {
     compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
     }
 }
 
 dependencies {
     kapt(libs.auto.service)
     compileOnly(libs.auto.service)
-    kapt(libs.auto.service)
     implementation(libs.trouter.annotation)
 }
 

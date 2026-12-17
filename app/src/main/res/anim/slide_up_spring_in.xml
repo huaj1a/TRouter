@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom-sheet style: slide up from below with bounce at the landing -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="400">
+
+    <!-- Slide up from 25% below → overshoot bounce at landing -->
+    <translate
+        android:fromYDelta="25%"
+        android:toYDelta="0%"
+        android:interpolator="@android:anim/overshoot_interpolator"
+        android:duration="450" />
+
+    <!-- Fade in sync with slide -->
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:interpolator="@anim/standard_easing"
+        android:duration="300" />
+</set>

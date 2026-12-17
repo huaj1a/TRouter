@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Genie-style curve: lingers at start (rubber tension) → rockets forward → gently settles.
+     The flat start mimics the "sticking to the anchor" phase of the Genie effect. -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.3"
+    android:controlY1="0.0"
+    android:controlX2="0.05"
+    android:controlY2="1.0" />

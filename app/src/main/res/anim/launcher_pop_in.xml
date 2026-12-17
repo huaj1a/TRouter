@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pure launcher pop: stronger overshoot scale, no translation.
+     Mimics the "app icon expands to full screen" feel. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="400">
+
+    <!-- Strong overshoot for that bouncy "pop" -->
+    <scale
+        android:fromXScale="0.7"
+        android:fromYScale="0.7"
+        android:toXScale="1.0"
+        android:toYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:interpolator="@android:anim/overshoot_interpolator"
+        android:duration="450" />
+
+    <!-- Fade lags slightly behind scale for depth -->
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:startOffset="50"
+        android:interpolator="@anim/emphasized_decelerate"
+        android:duration="300" />
+</set>

@@ -1,15 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<set
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="300"
-    android:interpolator="@android:anim/accelerate_interpolator">
-    <translate
-        android:fromXDelta="0"
-        android:fromYDelta="0"
-        android:toXDelta="0"
-        android:toYDelta="100%"/>
+<!--
+  Genie-style exit: "sucked into the anchor".
 
+  Scale collapses toward bottom-center pivot — top rushes down, bottom lingers.
+  Y scale goes to near-zero (flat) faster than X scale — vertical-only collapse feel.
+  Accelerated timing: exit is snappier than enter (200ms vs 450ms).
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="280">
+
+    <!-- Collapse toward bottom: Y shrinks faster than X (vertical-only suck) -->
+    <scale
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:toXScale="0.5"
+        android:toYScale="0.01"
+        android:pivotX="50%"
+        android:pivotY="100%"
+        android:interpolator="@anim/emphasized_accelerate"
+        android:duration="280" />
+
+    <!-- Sink down slightly to match scale pivot shift -->
+    <translate
+        android:fromYDelta="0%"
+        android:toYDelta="30%"
+        android:interpolator="@anim/emphasized_accelerate"
+        android:duration="250" />
+
+    <!-- Fade out quick — gone before scale finishes -->
     <alpha
-        android:fromAlpha="1"
-        android:toAlpha="0"/>
+        android:fromAlpha="1.0"
+        android:toAlpha="0.0"
+        android:interpolator="@anim/emphasized_accelerate"
+        android:duration="160" />
 </set>

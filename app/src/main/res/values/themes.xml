@@ -12,4 +12,14 @@
         <item name="android:windowEnterAnimation">@anim/bird_in</item>
         <item name="android:windowExitAnimation">@anim/bird_out</item>
     </style>
+
+    <style name="Demo_Launcher_Pop">
+        <item name="android:windowEnterAnimation">@anim/launcher_pop_in</item>
+        <item name="android:windowExitAnimation">@anim/launcher_pop_out</item>
+    </style>
+
+    <style name="Demo_Slide_Up_Spring">
+        <item name="android:windowEnterAnimation">@anim/slide_up_spring_in</item>
+        <item name="android:windowExitAnimation">@anim/slide_up_spring_out</item>
+    </style>
 </resources>
