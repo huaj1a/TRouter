@@ -48,7 +48,6 @@ class WindowTouchListener(
                             x = endX
                             y = endY
                         }
-                        show()
                     }
                 }
                 MotionEvent.ACTION_MOVE -> {
@@ -67,7 +66,9 @@ class WindowTouchListener(
                         x = endX
                         y = endY
                     }
-                    show()
+                    if (moveX != 0 || moveY != 0) {
+                        TRouter.getInstance().updateDragGhost(this, endX, endY)
+                    }
                 }
             }
         } ?: {
