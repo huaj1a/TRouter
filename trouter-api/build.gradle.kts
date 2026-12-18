@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.github.huaj1a"
-version = "1.1.0"
+version = "1.1.1"
 val artifactId = "trouter-api"
 
 android {
