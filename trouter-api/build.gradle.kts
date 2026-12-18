@@ -6,8 +6,9 @@ plugins {
     alias(libs.plugins.vanniktech.maven.publish)
 }
 
+group = "io.github.huaj1a"
+version = "1.1.0"
 val artifactId = "trouter-api"
-val version = "1.0.0"
 
 android {
     namespace = "com.huaj1a.trouter"
@@ -49,13 +50,13 @@ dependencies {
     implementation(libs.androidx.ui)
     implementation(libs.androidx.material3)
 
-    api(libs.trouter.annotation)
-    annotationProcessor(libs.trouter.compiler)
+    api(project(":trouter-annotation"))
+    annotationProcessor(project(":trouter-compiler"))
     implementation(libs.permissionx)
 }
 
 mavenPublishing {
-    coordinates("io.github.huaj1a", artifactId, version)
+    coordinates(group.toString(), artifactId, version.toString())
 
     pom {
         name = artifactId

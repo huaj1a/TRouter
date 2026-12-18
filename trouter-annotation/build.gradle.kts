@@ -4,8 +4,9 @@ plugins {
     alias(libs.plugins.vanniktech.maven.publish)
 }
 
-val ArtifactId = "trouter-annotation"
-val Version = "1.0.0"
+group = "io.github.huaj1a"
+version = "1.1.0"
+val artifactId = "trouter-annotation"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
@@ -18,10 +19,10 @@ kotlin {
 }
 
 mavenPublishing {
-    coordinates("io.github.huaj1a", ArtifactId, Version)
+    coordinates(group.toString(), artifactId, version.toString())
 
     pom {
-        name = ArtifactId
+        name = artifactId
         url = "https://github.com/huaj1a/TRouter"
         description = "TRouter annotation"
 
