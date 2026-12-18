@@ -32,13 +32,8 @@ class WindowTouchListener(
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouch(view: View, event: MotionEvent): Boolean {
         dialog.get()?.apply {
-            if (builder.modalType == ModalType.SEMI_MODAL) {
-                window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-                window?.addFlags(
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
-                )
-            }
+            if (builder.modalType == ModalType.SEMI_MODAL)
+                window?.attributes?.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
             when(event.action) {
                 MotionEvent.ACTION_DOWN -> {
                     startX = event.rawX.toInt()
@@ -53,6 +48,7 @@ class WindowTouchListener(
                             x = endX
                             y = endY
                         }
+                        show()
                     }
                 }
                 MotionEvent.ACTION_MOVE -> {
@@ -71,9 +67,7 @@ class WindowTouchListener(
                         x = endX
                         y = endY
                     }
-                    if (moveX != 0 || moveY != 0) {
-                        TRouter.getInstance().updateDragGhost(this, endX, endY)
-                    }
+                    show()
                 }
             }
         } ?: {

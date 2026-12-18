@@ -1,3 +1,6 @@
+#### v1.1.3
+- Revert dialog bring-to-front window re-attachment to avoid Compose/View state loss on detach
+
 #### v1.1.2
 - Preserve `FLAG_HARDWARE_ACCELERATED` when configuring modal flags and bringing windows to front (fixes `Software rendering doesn't support hardware bitmaps` crash)
 

@@ -130,9 +130,7 @@ class TRouter private constructor() {
         }
         
         if (windowsManager.checkOpen(builder!!.path!!)) {
-            logger?.i("navigation: [${builder!!.path}] already open, bring to front")
-            windowsManager.bringToFront(builder!!.path!!)
-            builder = null
+            logger?.i("navigation: [${builder!!.path}] already open")
             return
         }
         
@@ -187,30 +185,6 @@ class TRouter private constructor() {
     
     fun removeWindow(className: String) {
         windowsManager.remove(className)
-    }
-
-    internal fun isTopWindow(dialog: BaseModalDialog): Boolean {
-        return windowsManager.isTop(dialog)
-    }
-
-    internal fun getWindowStackRevision(): Long {
-        return windowsManager.getStackRevision()
-    }
-
-    internal fun bringToFront(dialog: BaseModalDialog) {
-        windowsManager.bringToFront(dialog)
-    }
-
-    internal fun updateDragGhost(dialog: BaseModalDialog, x: Int, y: Int) {
-        windowsManager.updateDragGhost(dialog, x, y)
-    }
-
-    internal fun finishTouchBringToFront(dialog: BaseModalDialog, touchDownRevision: Long) {
-        windowsManager.finishTouchBringToFront(dialog, touchDownRevision)
-    }
-
-    internal fun clearGhost(dialog: BaseModalDialog) {
-        windowsManager.clearGhost(dialog)
     }
     
     fun release() {
