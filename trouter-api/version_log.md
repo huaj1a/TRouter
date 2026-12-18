@@ -1,3 +1,6 @@
+#### v1.1.2
+- Preserve `FLAG_HARDWARE_ACCELERATED` when configuring modal flags and bringing windows to front (fixes `Software rendering doesn't support hardware bitmaps` crash)
+
 #### v1.1.1
 - Verify automated Maven Central release workflow
 

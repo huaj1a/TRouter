@@ -118,7 +118,11 @@ internal class WindowsManager {
             
             // modal setting
             if (builder.modalType == ModalType.MODAL) {
-                attributes.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                addFlags(
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                )
                 setDimAmount(0f)
             }
 
@@ -286,6 +290,7 @@ internal class WindowsManager {
                     scaleType = ImageView.ScaleType.FIT_XY
                     setImageBitmap(snapshot)
                 }
+                val wasHardwareAccelerated = decorView.isHardwareAccelerated
                 val ghostParams = WindowManager.LayoutParams().apply {
                     copyFrom(window.attributes)
                     width = decorView.width
@@ -296,7 +301,8 @@ internal class WindowsManager {
                     flags = (flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND.inv()) or
                         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                         WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                        if (wasHardwareAccelerated) WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED else 0
                 }
                 wm.addView(ghostView, ghostParams)
                 addedToWindow = true
@@ -414,9 +420,13 @@ internal class WindowsManager {
         if (!canAttachWindow(dialog, decorView)) {
             return
         }
+        val wasHardwareAccelerated = decorView.isHardwareAccelerated
         val params = WindowManager.LayoutParams().apply {
             copyFrom(window.attributes)
             windowAnimations = 0
+            if (wasHardwareAccelerated) {
+                flags = flags or WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED
+            }
         }
         window.attributes = params
         wm.removeViewImmediate(decorView)

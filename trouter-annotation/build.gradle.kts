@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.huaj1a"
-version = "1.1.1"
+version = "1.1.2"
 val artifactId = "trouter-annotation"
 
 java {

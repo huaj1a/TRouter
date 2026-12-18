@@ -1,3 +1,6 @@
+#### v1.1.2
+- Bump version to align with `trouter-api` 1.1.2
+
 #### v1.1.1
 - Verify automated Maven Central release workflow
 

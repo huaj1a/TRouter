@@ -17,9 +17,9 @@ materialIconsCore = "1.7.8"
 jetbrainsKotlinJvm = "2.5.0"
 navigationFragment = "2.10.2"
 permissionx = "1.8.1"
-trouterAnnotation = "1.1.1"
-trouterApi = "1.1.1"
-trouterCompiler = "1.1.1"
+trouterAnnotation = "1.1.2"
+trouterApi = "1.1.2"
+trouterCompiler = "1.1.2"
 vanniktechMavenPublish = "0.37.0"
 
 [libraries]
